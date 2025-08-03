@@ -4,7 +4,8 @@ from .views import (
     AdminLoginAPIView,
     DashboardAPIView,
     UploadPayslipsAPIView,
-    MeAPIView, 
+    MeAPIView,
+    LogoutAPIView,
 )
 
 urlpatterns = [
@@ -12,5 +13,6 @@ urlpatterns = [
     path('api/admin-login/', AdminLoginAPIView.as_view()),
     path('api/dashboard/', DashboardAPIView.as_view()),
     path('api/upload/', UploadPayslipsAPIView.as_view()),
-    path('api/me/', MeAPIView.as_view()), 
+    path('api/me/', MeAPIView.as_view()),
+    path('api/logout/', LogoutAPIView.as_view()),
 ]
