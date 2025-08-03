@@ -1,0 +1,19 @@
+nohup: ignoring input
+Watching for file changes with StatReloader
+Unauthorized: /api/me/
+[03/Aug/2025 05:42:58] "HEAD /api/me/ HTTP/1.1" 401 0
+Unauthorized: /api/login/
+[03/Aug/2025 05:58:35] "POST /api/login/ HTTP/1.1" 401 49
+Unauthorized: /api/me/
+[03/Aug/2025 05:58:36] "GET /api/me/ HTTP/1.1" 401 17
+Unauthorized: /api/me/
+[03/Aug/2025 05:58:51] "GET /api/me/ HTTP/1.1" 401 17
+Unauthorized: /api/login/
+[03/Aug/2025 05:58:51] "POST /api/login/ HTTP/1.1" 401 49
+Unauthorized: /api/me/
+[03/Aug/2025 05:58:51] "GET /api/me/ HTTP/1.1" 401 17
+[03/Aug/2025 05:58:51] "POST /api/admin-login/ HTTP/1.1" 200 31
+[03/Aug/2025 05:58:51] "GET /api/me/ HTTP/1.1" 200 45
+[03/Aug/2025 05:58:51] "POST /api/logout/ HTTP/1.1" 200 52
+Unauthorized: /api/me/
+[03/Aug/2025 05:58:51] "GET /api/me/ HTTP/1.1" 401 17

@@ -64,14 +64,17 @@ CSRF_ALLOWED_ORIGINS = [
 
 CORS_ALLOW_CREDENTIALS = True
 
+# Session cookie settings for cross-origin requests
+SESSION_COOKIE_SAMESITE = 'Lax'  # Changed from None to 'Lax'
+SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_HTTPONLY = False  # Allow JavaScript access
+SESSION_COOKIE_DOMAIN = None  # Allow all domains
+
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.SessionAuthentication',
     ]
 }
-
-SESSION_COOKIE_SAMESITE = None
-SESSION_COOKIE_SECURE = False
 
 
 
@@ -98,23 +101,23 @@ WSGI_APPLICATION = 'payslip_portal_backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'PaySlipPortal',
-        'USER': 'postgres',
-        'PASSWORD': '1234567890',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'PaySlipPortal',
+#         'USER': 'postgres',
+#         'PASSWORD': '1234567890',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
+#     }
+# }
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.db' 
 

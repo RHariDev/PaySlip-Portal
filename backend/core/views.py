@@ -701,4 +701,11 @@ class MeAPIView(APIView):
 
         return Response({"success": False}, status=401)
 
+@method_decorator(csrf_exempt, name='dispatch')
+class LogoutAPIView(APIView):
+    def post(self, request):
+        # Clear session data
+        request.session.flush()
+        return Response({"success": True, "message": "Logged out successfully"})
+
 

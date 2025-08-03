@@ -128,15 +128,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const response = await api.get('/me/');
         const data = response.data;
 
-        const userData: User = {
-          id: data.id || data.employee?.id || '',
-          name: data.employee?.name || data.name || data.username || '',
-          employeeNumber: data.employee?.empno || '',
-          username: data.username || '',
-          isAdmin: data.isAdmin || false,
-        };
-
-        setUser(userData);
+        if (data.success) {
+          if (data.employee) {
+            // Employee user
+            const userData: User = {
+              id: data.employee.id || '',
+              name: data.employee.name || '',
+              employeeNumber: data.employee.empno || '',
+              username: data.employee.username || '',
+              isAdmin: false,
+            };
+            setUser(userData);
+          } else if (data.admin) {
+            // Admin user
+            const userData: User = {
+              id: 'admin',
+              name: 'Administrator',
+              username: data.admin.username || 'admin',
+              isAdmin: true,
+            };
+            setUser(userData);
+          }
+        } else {
+          setUser(null);
+        }
       } catch (error) {
         // Not authenticated, clear
         setUser(null);
@@ -154,16 +169,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const endpoint = isAdmin ? '/admin-login/' : '/login/';
       const response = await api.post(endpoint, credentials);
 
-      const userData: User = {
-        id: response.data.id || response.data.employee?.id || '',
-        name: response.data.employee?.name || response.data.name || response.data.username || '',
-        employeeNumber: response.data.employee?.empno || '',
-        username: response.data.username || '',
-        isAdmin: isAdmin
-      };
-
-      setUser(userData);
-      localStorage.setItem('payslip_user', JSON.stringify(userData));
+      if (response.data.success) {
+        if (isAdmin) {
+          // Admin login
+          const userData: User = {
+            id: 'admin',
+            name: 'Administrator',
+            username: 'admin',
+            isAdmin: true
+          };
+          setUser(userData);
+          localStorage.setItem('payslip_user', JSON.stringify(userData));
+        } else {
+          // Employee login
+          const userData: User = {
+            id: response.data.employee.id || '',
+            name: response.data.employee.name || '',
+            employeeNumber: response.data.employee.empno || '',
+            username: response.data.employee.username || '',
+            isAdmin: false
+          };
+          setUser(userData);
+          localStorage.setItem('payslip_user', JSON.stringify(userData));
+        }
+      } else {
+        throw new Error(response.data.message || 'Login failed');
+      }
     } catch (error: any) {
       throw new Error(error.response?.data?.message || 'Login failed');
     } finally {
@@ -171,9 +202,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('payslip_user');
+  const logout = async () => {
+    try {
+      // Call backend logout endpoint to clear session
+      await api.post('/logout/');
+    } catch (error) {
+      // Continue with logout even if backend call fails
+      console.error('Logout error:', error);
+    } finally {
+      setUser(null);
+      localStorage.removeItem('payslip_user');
+    }
   };
 
   return (
